@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>NO ONE IS HOME</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:monospace;text-align:center}
+h2{letter-spacing:4px;margin:25px 0}
+canvas{width:100%;height:55vh;background:#171717;display:block;image-rendering:pixelated}
+.controls{display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;margin:15px}
+button{background:#292929;color:white;border:1px solid #666;padding:15px;font-size:18px;border-radius:8px}
+#message{padding:12px;color:#ccc;min-height:45px}
+</style>
+</head>
+<body>
+<h2>NO ONE IS HOME</h2>
+<canvas id="game" width="320" height="200"></canvas>
+<div id="message">Ты оказался в неизвестном доме...</div>
+<div class="controls">
+<button onclick="move(-1)">↶</button>
+<button onclick="move(1)">↑</button>
+<button onclick="move(2)">↷</button>
+<button onclick="move(3)">Осмотреть</button>
+<button onclick="move(4)">Назад</button>
+</div>
+<script>
+const c=document.getElementById("game"),x=c.getContext("2d");
+let step=0,turn=0,start=Date.now(),photo=false,nox=false;
+function draw(){
+let t=(Date.now()-start)/1000;
+x.fillStyle="#101014";x.fillRect(0,0,320,200);
+x.fillStyle="#25252b";x.fillRect(0,0,320,125);
+x.fillStyle="#39302a";x.fillRect(0,125,320,75);
+x.fillStyle="#171719";
+x.beginPath();x.moveTo(90,200);x.lineTo(130,100);x.lineTo(190,100);x.lineTo(230,200);x.fill();
+x.fillStyle="#080808";x.fillRect(125,55,70,95);
+x.fillStyle="#777";x.fillRect(155,100,4,4);
+if(photo){x.fillStyle="#b9a98c";x.fillRect(225,55,45,55);x.fillStyle="#333";x.fillRect(232,62,31,40);x.fillStyle="#fff";x.fillText("1985",235,105);}
+if(t>300){nox=true;x.fillStyle="#000";x.fillRect(140,75,40,90);x.fillRect(132,65,56,35);x.fillStyle="#a00";x.fillRect(148,85,5,4);x.fillRect(167,85,5,4);}
+x.fillStyle="white";x.font="9px monospace";x.fillText("Время: "+Math.floor(t)+" сек.",8,12);
+x.fillText(nox?"НЕКТО ЗДЕСЬ":"Исследуй дом",8,190);
+}
+function move(n){
+if(n===0)step++;
+if(n===1)turn++;
+if(n===2)turn--;
+if(n===3){photo=true;document.getElementById("message").textContent="Фотография семьи Уиллоу. 9 октября 1985 года."; }
+if(n===4)step--;
+if(!photo&&n!==3)document.getElementById("message").textContent="В доме тихо. Слишком тихо...";
+}
+document.querySelectorAll("button")[1].onclick=()=>move(0);
+setInterval(draw,100);
+</script>
+</body>
+</html>
